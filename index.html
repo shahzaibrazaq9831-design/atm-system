@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meezan Bank ATM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ATM Machine Shell -->
+    <div class="atm-shell">
+
+        <!-- ATM Header -->
+        <div class="atm-header">
+            <div class="atm-logo">
+                <div class="logo-circle">
+                    <img src="logo.png" alt="Meezan Bank logo" width="50" height="50">
+                </div>
+                <div class="logo-text">
+                    <span class="bank-name">Meezan Bank</span>
+                    <span class="bank-tagline">The Premier Islamic Bank</span>
+                </div>
+            </div>
+            <div class="header-logo-right">
+                <div class="logo-circle small">
+                    <img src="logo.png" alt="Meezan Bank logo" width="35" height="35">
+                </div>
+                <div class="logo-text small">
+                    <span class="bank-name">Meezan Bank</span>
+                    <span class="bank-tagline">The Premier Islamic Bank</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen Area -->
+        <div class="atm-screen-container">
+            <div class="screen-bezel">
+                <div class="atm-screen" id="main-screen">
+
+                    <!-- SCREEN 1: Welcome / Insert Card -->
+                    <div class="screen" id="screen-welcome">
+                        <div class="screen-content centered">
+                            <div class="welcome-logo">
+                                <svg viewBox="0 0 80 80" width="90" height="90">
+                                    <circle cx="40" cy="40" r="38" fill="#6B3FA0" />
+                                    <circle cx="40" cy="40" r="30" fill="none" stroke="#fff" stroke-width="1.5" />
+                                    <text x="40" y="22" text-anchor="middle" fill="#fff" font-size="6.5"
+                                        font-family="Arial" font-weight="bold">MEEZAN</text>
+                                    <text x="40" y="60" text-anchor="middle" fill="#fff" font-size="6.5"
+                                        font-family="Arial" font-weight="bold">BANK</text>
+                                    <path d="M28 38 L40 26 L52 38 L46 38 Q46 46 40 48 Q34 46 34 38Z" fill="#2ecc71" />
+                                </svg>
+                                <div class="welcome-logo-text">
+                                    <span>Meezan Bank</span>
+                                    <small>The Premier Islamic Bank</small>
+                                </div>
+                            </div>
+                            <div class="welcome-msg">
+                                <p class="urdu">خوش آمدید</p>
+                                <p class="english">Welcome / خوش آمدید</p>
+                                <p class="instruction">Please insert your card to continue</p>
+                                <p class="urdu-instruction">براہِ مہربانی اپنا کارڈ داخل کریں</p>
+                            </div>
+                            <div class="card-animation" onclick="startATM()">
+                                <div class="card-icon">
+                                    <svg viewBox="0 0 80 50" width="100" height="65">
+                                        <rect x="2" y="2" width="76" height="46" rx="6" fill="#6B3FA0" stroke="#4a2d73"
+                                            stroke-width="1.5" />
+                                        <rect x="2" y="14" width="76" height="10" fill="#4a2d73" />
+                                        <rect x="10" y="30" width="30" height="8" rx="2" fill="#c9a227" />
+                                        <text x="50" y="37" fill="white" font-size="6" font-family="Arial">DEBIT</text>
+                                    </svg>
+                                </div>
+                                <p class="tap-hint">▶ Tap card to insert</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 2: Enter PIN -->
+                    <div class="screen active" id="screen-pin">
+                        <div class="screen-content centered">
+                            <p class="screen-title">Please enter your 4 digits PIN code</p>
+                            <p class="screen-urdu">براہ مہربانی چار ہندسوں کے ATM PIN کا اندراج کریں</p>
+                            <div class="pin-display" id="pin-display">
+                                <span class="pin-dot" id="d1"></span>
+                                <span class="pin-dot" id="d2"></span>
+                                <span class="pin-dot" id="d3"></span>
+                                <span class="pin-dot" id="d4"></span>
+                            </div>
+                            <div class="numpad">
+                                <button class="num-btn" onclick="pinKey('1')">1</button>
+                                <button class="num-btn" onclick="pinKey('2')">2</button>
+                                <button class="num-btn" onclick="pinKey('3')">3</button>
+                                <button class="num-btn" onclick="pinKey('4')">4</button>
+                                <button class="num-btn" onclick="pinKey('5')">5</button>
+                                <button class="num-btn" onclick="pinKey('6')">6</button>
+                                <button class="num-btn" onclick="pinKey('7')">7</button>
+                                <button class="num-btn" onclick="pinKey('8')">8</button>
+                                <button class="num-btn" onclick="pinKey('9')">9</button>
+                                <button class="num-btn clear-btn" onclick="pinClear()">C</button>
+                                <button class="num-btn" onclick="pinKey('0')">0</button>
+                                <button class="num-btn enter-btn" onclick="pinSubmit()">✓</button>
+                            </div>
+                            <p class="error-msg" id="pin-error"></p>
+                            <p class="attempts-msg" id="attempts-msg"></p>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 3: Main Menu -->
+                    <div class="screen" id="screen-menu">
+                        <div class="screen-content">
+                            <p class="screen-title">Please select a transaction</p>
+                            <p class="screen-urdu">براہ مہربانی مطلوبہ ٹرانزیکشن کا انتخاب کیجئے</p>
+                            <div class="menu-grid">
+                                <button class="menu-btn" onclick="showScreen('screen-balance')">
+                                    <div class="menu-text">
+                                        <span class="menu-en">Balance Inquiry</span>
+                                        <span class="menu-ur">بیلنس انکوائری</span>
+                                    </div>
+                                    <div class="menu-icon">⚖️</div>
+                                </button>
+                                <button class="menu-btn" onclick="showScreen('screen-fastcash')">
+                                    <div class="menu-text">
+                                        <span class="menu-en">Fast Cash</span>
+                                        <span class="menu-ur">فوری نقدرقم</span>
+                                    </div>
+                                    <div class="menu-icon">⚡</div>
+                                </button>
+                                <button class="menu-btn" onclick="showScreen('screen-ministatement')">
+                                    <div class="menu-text">
+                                        <span class="menu-en">Mini Statement</span>
+                                        <span class="menu-ur">منی اسٹیٹمنٹ</span>
+                                    </div>
+                                    <div class="menu-icon">📄</div>
+                                </button>
+                                <button class="menu-btn" onclick="showScreen('screen-withdraw')">
+                                    <div class="menu-text">
+                                        <span class="menu-en">Cash Withdrawal</span>
+                                        <span class="menu-ur">نقدرقم کے لیے</span>
+                                    </div>
+                                    <div class="menu-icon">💸</div>
+                                </button>
+                                <button class="menu-btn" onclick="showScreen('screen-deposit')">
+                                    <div class="menu-text">
+                                        <span class="menu-en">Bill Payment</span>
+                                        <span class="menu-ur">بل ادا کریں</span>
+                                    </div>
+                                    <div class="menu-icon">🧾</div>
+                                </button>
+                                <button class="menu-btn" onclick="showScreen('screen-pinchange')">
+                                    <div class="menu-text">
+                                        <span class="menu-en">PIN Change</span>
+                                        <span class="menu-ur">پن کی تبدیلی</span>
+                                    </div>
+                                    <div class="menu-icon">🔐</div>
+                                </button>
+                            </div>
+                            <button class="exit-btn" onclick="exitATM()">❌ Exit / باہر جائیں</button>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 4: Balance Inquiry -->
+                    <div class="screen" id="screen-balance">
+                        <div class="screen-content centered">
+                            <p class="screen-title">Account Balance</p>
+                            <p class="screen-urdu">اکاؤنٹ بیلنس</p>
+                            <div class="balance-card">
+                                <div class="balance-label">Available Balance</div>
+                                <div class="balance-amount" id="balance-display">Rs. 0</div>
+                                <div class="balance-acc" id="balance-acc-num">Account: XXXX-XXXX</div>
+                            </div>
+                            <div class="slip-question">
+                                <p>Would you like a receipt?</p>
+                                <p class="screen-urdu">کیا آپ سلپ چاہتے ہیں؟</p>
+                                <div class="slip-btns">
+                                    <button class="slip-btn yes" onclick="printSlip('balance')">YES / ہاں</button>
+                                    <button class="slip-btn no" onclick="showScreen('screen-menu')">NO / نہیں</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 5: Fast Cash -->
+                    <div class="screen" id="screen-fastcash">
+                        <div class="screen-content">
+                            <p class="screen-title">Fast Cash</p>
+                            <p class="screen-urdu">فوری نقد رقم — ایک آپشن چنیں</p>
+                            <div class="fastcash-grid">
+                                <button class="fastcash-btn" onclick="doFastCash(500)">Rs. 500</button>
+                                <button class="fastcash-btn" onclick="doFastCash(1000)">Rs. 1,000</button>
+                                <button class="fastcash-btn" onclick="doFastCash(2000)">Rs. 2,000</button>
+                                <button class="fastcash-btn" onclick="doFastCash(5000)">Rs. 5,000</button>
+                                <button class="fastcash-btn" onclick="doFastCash(10000)">Rs. 10,000</button>
+                                <button class="fastcash-btn" onclick="doFastCash(20000)">Rs. 20,000</button>
+                            </div>
+                            <p class="error-msg" id="fastcash-error"></p>
+                            <button class="back-btn" onclick="showScreen('screen-menu')">◀ Back</button>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 6: Cash Withdrawal -->
+                    <div class="screen" id="screen-withdraw">
+                        <div class="screen-content centered">
+                            <p class="screen-title">Please enter amount</p>
+                            <p class="screen-urdu">براہ مہربانی 500 سے 100,000 تک کا اندراج کریں</p>
+                            <div class="amount-input-wrap">
+                                <span class="rs-label">Rs.</span>
+                                <input type="number" id="withdraw-amount" class="amount-input" placeholder="0" min="500"
+                                    max="100000" step="500">
+                            </div>
+                            <div class="limit-info">
+                                <p><strong>Single Transaction Limits</strong></p>
+                                <p>Meezan Bank Debit Card: <strong>Rs. 100,000</strong></p>
+                                <p>Minimum Withdrawal: <strong>Rs. 500</strong></p>
+                            </div>
+                            <p class="error-msg" id="withdraw-error"></p>
+                            <div class="action-btns">
+                                <button class="confirm-btn" onclick="doWithdraw()">CONFIRM ✓</button>
+                                <button class="back-btn" onclick="showScreen('screen-menu')">◀ Back</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 7: Deposit -->
+                    <div class="screen" id="screen-deposit">
+                        <div class="screen-content centered">
+                            <p class="screen-title">Deposit Amount</p>
+                            <p class="screen-urdu">جمع کروانے کی رقم درج کریں</p>
+                            <div class="amount-input-wrap">
+                                <span class="rs-label">Rs.</span>
+                                <input type="number" id="deposit-amount" class="amount-input" placeholder="0" min="100">
+                            </div>
+
+                            <div class="account-type-panel">
+                                <p class="account-type-title">Select account type</p>
+                                <div class="account-type-options">
+                                    <label class="account-option">
+                                        <input type="radio" name="account-type" value="Current Account" checked>
+                                        <span>Current</span>
+                                    </label>
+                                    <label class="account-option">
+                                        <input type="radio" name="account-type" value="Savings Account">
+                                        <span>Savings</span>
+                                    </label>
+                                    <label class="account-option">
+                                        <input type="radio" name="account-type" value="Default Account">
+                                        <span>Default</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <p class="error-msg" id="deposit-error"></p>
+                            <div class="action-btns">
+                                <button class="confirm-btn" onclick="doDeposit()">CONFIRM ✓</button>
+                                <button class="back-btn" onclick="showScreen('screen-menu')">◀ Back</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 8: PIN Change -->
+                    <div class="screen" id="screen-pinchange">
+                        <div class="screen-content centered">
+                            <p class="screen-title">Change PIN</p>
+                            <p class="screen-urdu">پن تبدیل کریں</p>
+                            <div class="pin-change-form">
+                                <label>New PIN (4 digits)</label>
+                                <input type="password" id="new-pin" class="pin-input" maxlength="4"
+                                    placeholder="● ● ● ●">
+                                <label>Confirm New PIN</label>
+                                <input type="password" id="confirm-pin" class="pin-input" maxlength="4"
+                                    placeholder="● ● ● ●">
+                            </div>
+                            <p class="error-msg" id="pin-change-error"></p>
+                            <div class="action-btns">
+                                <button class="confirm-btn" onclick="changePIN()">CHANGE PIN ✓</button>
+                                <button class="back-btn" onclick="showScreen('screen-menu')">◀ Back</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 9: Mini Statement -->
+                    <div class="screen" id="screen-ministatement">
+                        <div class="screen-content">
+                            <p class="screen-title">Mini Statement</p>
+                            <div class="statement-header">
+                                <span id="stmt-acc-num">Account: —</span>
+                            </div>
+                            <table class="stmt-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stmt-body"></tbody>
+                            </table>
+                            <div class="stmt-balance">Current Balance: <strong id="stmt-balance">—</strong></div>
+                            <div class="slip-btns">
+                                <button class="slip-btn yes" onclick="printSlip('statement')">Print Receipt</button>
+                                <button class="slip-btn no" onclick="showScreen('screen-menu')">Back</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 10: Cash Notification -->
+                    <div class="screen" id="screen-cash-notification">
+                        <div class="screen-content centered">
+                            <div class="txn-success">
+                                <div class="success-icon" style="background:#2e7d32">💵</div>
+                                <p class="screen-title" style="margin-top:16px">Please collect your cash</p>
+                                <p class="screen-urdu">براہِ مہربانی اپنا پیسہ لے لیں</p>
+                                <div class="cash-slot-wrap">
+                                    <div class="cash-slot" id="cash-hole" aria-label="Cash slot"></div>
+                                </div>
+                                <p class="txn-amount" id="cash-amount-display"></p>
+                                <p class="txn-balance" id="cash-balance-display"></p>
+                            </div>
+                            <div class="action-btns" style="margin-top:18px">
+                                <button class="confirm-btn" onclick="showScreen('screen-menu')">OK</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 11: Slip / Receipt Question -->
+                    <div class="screen" id="screen-slip-question">
+                        <div class="screen-content centered">
+                            <div class="txn-success">
+                                <div class="success-icon">✓</div>
+                                <p class="txn-id" id="txn-id-display"></p>
+                                <p class="txn-amount" id="txn-amount-display"></p>
+                                <p class="txn-balance" id="txn-balance-display"></p>
+                            </div>
+                            <p class="screen-title" style="margin-top:20px">Would you like a receipt?</p>
+                            <p class="screen-urdu">کیا آپ سلپ چاہتے ہیں؟</p>
+                            <div class="slip-btns">
+                                <button class="slip-btn yes" onclick="showReceipt()">YES / ہاں</button>
+                                <button class="slip-btn no" onclick="showScreen('screen-menu')">NO / نہیں</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 12: Receipt Loading -->
+                    <div class="screen" id="screen-receipt-loading">
+                        <div class="screen-content centered">
+                            <div class="loading-container">
+                                <div class="receipt-animation">
+                                    <div class="receipt-paper" id="receipt-paper"></div>
+                                </div>
+                                <p class="loading-text">Printing your receipt...</p>
+                                <p class="screen-urdu">سلپ پرنٹ ہو رہی ہے...</p>
+                                <div class="dots-loader"><span></span><span></span><span></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 12: Receipt -->
+                    <div class="screen" id="screen-receipt">
+                        <div class="screen-content centered">
+                            <div class="receipt-box" id="receipt-content">
+                                <div class="receipt-header">
+                                    <strong>MEEZAN BANK</strong><br>
+                                    <small>The Premier Islamic Bank</small><br>
+                                    <small>━━━━━━━━━━━━━━━━━━━━</small>
+                                </div>
+                                <div class="receipt-body" id="receipt-body"></div>
+                                <div class="receipt-footer">
+                                    <small>Thank you for banking with Meezan Bank</small><br>
+                                    <small>شکریہ</small>
+                                </div>
+                            </div>
+                            <div class="action-btns" style="margin-top:15px">
+                                <button class="confirm-btn" onclick="showScreen('screen-menu')">More
+                                    Transactions</button>
+                                <button class="exit-btn-sm" onclick="exitATM()">Exit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 13: Thank You -->
+                    <div class="screen" id="screen-thankyou">
+                        <div class="screen-content centered">
+                            <div class="thankyou-container">
+                                <div class="thankyou-icon">🎉</div>
+                                <h2>Thank You!</h2>
+                                <p class="screen-urdu" style="font-size:1.3em">شکریہ</p>
+                                <p>Please collect your card</p>
+                                <p class="screen-urdu">براہ مہربانی اپنا کارڈ لے لیں</p>
+                                <div class="card-eject">
+                                    <svg viewBox="0 0 80 50" width="100" height="65"
+                                        style="animation: ejectCard 1.5s ease-out forwards">
+                                        <rect x="2" y="2" width="76" height="46" rx="6" fill="#6B3FA0" stroke="#4a2d73"
+                                            stroke-width="1.5" />
+                                        <rect x="2" y="14" width="76" height="10" fill="#4a2d73" />
+                                        <rect x="10" y="30" width="30" height="8" rx="2" fill="#c9a227" />
+                                        <text x="50" y="37" fill="white" font-size="6" font-family="Arial">DEBIT</text>
+                                    </svg>
+                                </div>
+                                <p class="thankyou-sub">Meezan Bank — The Premier Islamic Bank</p>
+                                <button class="confirm-btn" style="margin-top:20px" onclick="resetATM()">New
+                                    Transaction</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- end atm-screen -->
+            </div><!-- end screen-bezel -->
+        </div><!-- end screen-container -->
+
+    </div><!-- end atm-shell -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

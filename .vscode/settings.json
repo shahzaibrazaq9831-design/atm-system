@@ -1,0 +1,12 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^node -e \"fetch\\('http://localhost:3000/api/auth/login',\\{method:'POST',headers:\\{'Content-Type':'application/json'\\},body:JSON\\.stringify\\(\\{cardNumber:'4111111111111234',pin:'6331'\\}\\)\\}\\)\\.then\\(async r => \\{console\\.log\\('status', r\\.status\\); console\\.log\\(await r\\.text\\(\\)\\);\\}\\)\\.catch\\(e => \\{console\\.error\\(e\\); process\\.exit\\(1\\);\\}\\);\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node -e \"const http=require\\('http'\\),fs=require\\('fs'\\),path=require\\('path'\\); const root=process\\.cwd\\(\\); http\\.createServer\\(\\(req,res\\)=>\\{ let p=decodeURIComponent\\(req\\.url==='/'\\?'index\\.html':req\\.url\\.split\\('\\?'\\)\\[0\\]\\); let file=path\\.join\\(root,p\\); fs\\.readFile\\(file,\\(err,data\\)=>\\{ if\\(err\\)\\{res\\.statusCode=404; res\\.end\\('Not found'\\); return;\\} const ct=\\{'html':'text/html; charset=utf-8','js':'application/javascript; charset=utf-8','css':'text/css; charset=utf-8','png':'image/png','jpg':'image/jpeg','svg':'image/svg\\+xml'\\}\\[path\\.extname\\(file\\)\\.slice\\(1\\)\\.toLowerCase\\(\\)\\] \\|\\| 'application/octet-stream'; res\\.writeHead\\(200,\\{'Content-Type':ct\\}\\); res\\.end\\(data\\);\\}\\);\\}\\)\\.listen\\(8000,\\(\\)=>console\\.log\\('Server running at http://localhost:8000'\\)\\);\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
